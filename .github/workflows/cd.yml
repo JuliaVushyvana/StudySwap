@@ -156,7 +156,7 @@ jobs:
     steps:
       # Артефакт coverage-backend завантажує ci-reusable.yml (npm run test:coverage → coverage/lcov.info)
       - name: Download coverage
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: coverage-backend
           path: coverage
