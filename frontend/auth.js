@@ -4,8 +4,9 @@
 (function () {
   'use strict';
 
+  const isLocal = ['localhost', '127.0.0.1', ''].includes(location.hostname);
   // той самий, що й в app.js
-  const API_URL = ['localhost', '127.0.0.1', ''].includes(location.hostname) && location.port !== '3000' ? 'http://localhost:3000' : '';
+  const API_URL = isLocal && location.port !== '3000' ? 'http://localhost:3000' : '';
   // Куди повернутися після входу: ?next=material.html?id=5 (лише наші сторінки, без чужих адрес)
   const next = new URLSearchParams(window.location.search).get('next') || '';
   const HOME = /^[a-z]+\.html(\?[\w=&%.-]*)?$/i.test(next) ? next : 'index.html';
@@ -14,6 +15,9 @@
   const { fetchWithResilience, readError } = window.StudyHttp;
   const Session = window.StudySession;
   const $ = (id) => document.getElementById(id);
+
+  // На хостингу пароль тестових акаунтів не показуємо (він є в README)
+  if (!isLocal) $('seedPassword').remove();
 
   // Уже увійшли — сторінка входу не потрібна
   if (Session.load()) {
