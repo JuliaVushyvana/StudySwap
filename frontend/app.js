@@ -6,7 +6,8 @@
 (function () {
   'use strict';
 
-  const API_URL = 'http://localhost:3000';
+  // Локально (file://, Nginx на :8080) API окремо на :3000; коли сторінки віддає сам API (Render) — той самий домен
+  const API_URL = ['localhost', '127.0.0.1', ''].includes(location.hostname) && location.port !== '3000' ? 'http://localhost:3000' : '';
   const HEALTH_TIMEOUT_MS = 1000; // якщо /health довше 1 с — AbortController відміняє запит
   const RETRY = { retries: 2, baseDelayMs: 300, timeoutMs: 3500, jitter: true };
 

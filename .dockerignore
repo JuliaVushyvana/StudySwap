@@ -1,0 +1,22 @@
+# Що НЕ потрапляє в образ при docker build . (кореневий Dockerfile для Render)
+
+**/node_modules
+**/npm-debug.log*
+**/*.db
+**/*.db-journal
+**/.env
+**/.env.*
+**/.DS_Store
+**/coverage
+backend/uploads
+backend/data
+backend/test
+frontend/dist
+.git
+docs
+k8s
+observability
+scripts
+*.docx
+*.pdf
+*.png

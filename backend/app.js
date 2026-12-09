@@ -86,6 +86,8 @@ function createApp(db, config = defaultConfig) {
 
   // /health не обмежується лімітом і не ламається штучно: моніторинг має бачити справжній стан
   app.use('/health', createHealthRouter({ healthService }));
+  // Фронтенд з того самого домену (один образ на Render): сторінки й скрипти не рахуються в rate limit
+  if (config.staticDir) app.use(express.static(config.staticDir));
 
   app.use(createRateLimiter(config.rateLimit));
   if (config.chaos) app.use(createChaos({}));
