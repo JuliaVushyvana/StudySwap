@@ -25,8 +25,21 @@ const config = Object.freeze({
   fault: { errorRate: rate('FAULT_ERROR_RATE', 0), delayMs: Number.parseInt(process.env.FAULT_DELAY_MS, 10) || 0 },
   // Ключ підпису JWT. Значення за замовчуванням — лише для локальної розробки, у Docker/проді задати JWT_SECRET
   jwtSecret: process.env.JWT_SECRET || 'studyswap-dev-secret-change-me',
+  // Пароль admin1 і superadmin замість публічного SEED_PASSWORD; на хостингу обов'язковий
+  seedAdminPassword: process.env.SEED_ADMIN_PASSWORD || undefined,
   tokenTtlSeconds: int('TOKEN_TTL_SECONDS', 3600),
   bcryptRounds: int('BCRYPT_ROUNDS', 10),
 });
 
-module.exports = { config };
+// На хостингу (образ для Render задає STATIC_DIR) значення за замовчуванням є в публічному репозиторії:
+// зі стандартним JWT_SECRET можна підробити токен, а з публічним паролем — увійти як суперадмін
+function hostingConfigErrors(env = process.env) {
+  if (!env.STATIC_DIR) return [];
+  const errors = [];
+  if (!env.JWT_SECRET) errors.push('JWT_SECRET не задано');
+  if (!env.SEED_ADMIN_PASSWORD) errors.push('SEED_ADMIN_PASSWORD не задано');
+  else if (env.SEED_ADMIN_PASSWORD.length < 12) errors.push('SEED_ADMIN_PASSWORD коротший за 12 символів');
+  return errors;
+}
+
+module.exports = { config, hostingConfigErrors };

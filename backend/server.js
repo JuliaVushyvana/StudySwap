@@ -1,6 +1,12 @@
 const { openDatabase } = require('./db');
 const { createApp } = require('./app');
-const { config } = require('./config');
+const { config, hostingConfigErrors } = require('./config');
+
+const configErrors = hostingConfigErrors();
+if (configErrors.length > 0) {
+  console.error(`Сервер не запущено: ${configErrors.join('; ')}. Задайте змінні середовища на хостингу.`);
+  process.exit(1);
+}
 
 const server = createApp(openDatabase(config.dbFile), config).listen(config.port, () => {
   const { errorRate, delayMs } = config.fault;
