@@ -4,7 +4,8 @@
 (function () {
   'use strict';
 
-  const API_URL = 'http://localhost:3000'; // той самий, що й в app.js
+  // той самий, що й в app.js
+  const API_URL = ['localhost', '127.0.0.1', ''].includes(location.hostname) && location.port !== '3000' ? 'http://localhost:3000' : '';
   // Куди повернутися після входу: ?next=material.html?id=5 (лише наші сторінки, без чужих адрес)
   const next = new URLSearchParams(window.location.search).get('next') || '';
   const HOME = /^[a-z]+\.html(\?[\w=&%.-]*)?$/i.test(next) ? next : 'index.html';
