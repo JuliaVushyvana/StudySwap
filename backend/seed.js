@@ -19,21 +19,29 @@ const seedFilePath = (f) => path.join(SEED_FILES_DIR, f.name);
 const SEED_PASSWORD = 'Sw4p#Study-2026';
 // Попередній простий пароль: у вже створеній data.db його замінює ensureSeedPasswords
 const LEGACY_SEED_PASSWORD = 'studyswap123';
+// Обидва паролі є в публічному репозиторії, тож для адмінських акаунтів на хостингу вони не годяться
+const PUBLIC_PASSWORDS = [LEGACY_SEED_PASSWORD, SEED_PASSWORD];
 const SEED_LOGINS = ['anna_k', 'julia_v', 'admin1', 'superadmin'];
+const ADMIN_LOGINS = ['admin1', 'superadmin'];
 
-function seed(repos) {
+// adminPassword — пароль admin1 і superadmin з env SEED_ADMIN_PASSWORD; без нього — спільний SEED_PASSWORD
+function seed(repos, { adminPassword } = {}) {
   if (repos.userRepository.count() === 0) seedDemo(repos);
   ensureSuperAdmin(repos);
-  ensureSeedPasswords(repos);
+  ensureSeedPasswords(repos, adminPassword);
   ensureSeedFileContents(repos);
 }
 
-// Тестові акаунти зі старим простим паролем отримують новий. Пароль, який змінив сам користувач, не чіпаємо.
-function ensureSeedPasswords({ userRepository }) {
+// Тестові акаунти з публічним паролем отримують потрібний: старий простий → SEED_PASSWORD,
+// адмінські → adminPassword, якщо його задано. Пароль, який змінив сам користувач, не чіпаємо.
+function ensureSeedPasswords({ userRepository }, adminPassword) {
   for (const login of SEED_LOGINS) {
     const user = userRepository.findByLogin(login);
-    if (!user || !bcrypt.compareSync(LEGACY_SEED_PASSWORD, user.passwordHash)) continue;
-    user.passwordHash = bcrypt.hashSync(SEED_PASSWORD, 10);
+    if (!user) continue;
+    const target = adminPassword && ADMIN_LOGINS.includes(login) ? adminPassword : SEED_PASSWORD;
+    const current = PUBLIC_PASSWORDS.find((p) => bcrypt.compareSync(p, user.passwordHash));
+    if (!current || current === target) continue;
+    user.passwordHash = bcrypt.hashSync(target, 10);
     userRepository.update(user);
   }
 }

@@ -54,7 +54,7 @@ function createApp(db, config = defaultConfig) {
   const reportRepository = createReportRepository(db);
   const idempotencyRepository = createIdempotencyRepository(db);
   const fileStore = createFileStore(config.filesDir || defaultConfig.filesDir);
-  seed({ userRepository, fileRepository, materialRepository, fileStore });
+  seed({ userRepository, fileRepository, materialRepository, fileStore }, { adminPassword: config.seedAdminPassword });
 
   const tokenService = createTokenService({
     secret: config.jwtSecret, ttlSeconds: config.tokenTtlSeconds, revokedTokenRepository,
