@@ -17,7 +17,7 @@ WORKERS="${WORKERS:-4}"
 DURATION="${DURATION:-60}"
 PAUSE="${PAUSE:-0.2}"              # пауза між запитами воркера, с
 USERS=(anna_k julia_v admin1)      # тестові акаунти з seed.js
-PASSWORD="studyswap123"
+PASSWORD="Sw4p#Study-2026"
 QUERIES=("" "q=%D0%BA%D0%BE%D0%BD%D1%81%D0%BF%D0%B5%D0%BA%D1%82" "q=sql" "subject=%D0%91%D0%B0%D0%B7%D0%B8%20%D0%B4%D0%B0%D0%BD%D0%B8%D1%85" "course=2" "sort=title" "page=2")  # q=конспект, subject=Бази даних
 
 # Виводить лише HTTP-статус відповіді

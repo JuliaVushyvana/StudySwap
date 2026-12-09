@@ -1004,7 +1004,7 @@ components:
           type: string
           minLength: 8
       example:
-        currentPassword: studyswap123
+        currentPassword: 'Sw4p#Study-2026'
         newPassword: newpassword1
 
     StoredFileResponse:

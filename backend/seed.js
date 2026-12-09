@@ -16,12 +16,26 @@ const SEED_FILES = [
 ];
 const seedFilePath = (f) => path.join(SEED_FILES_DIR, f.name);
 // Спільний пароль тестових акаунтів anna_k, julia_v, admin1, superadmin (див. README)
-const SEED_PASSWORD = 'studyswap123';
+const SEED_PASSWORD = 'Sw4p#Study-2026';
+// Попередній простий пароль: у вже створеній data.db його замінює ensureSeedPasswords
+const LEGACY_SEED_PASSWORD = 'studyswap123';
+const SEED_LOGINS = ['anna_k', 'julia_v', 'admin1', 'superadmin'];
 
 function seed(repos) {
   if (repos.userRepository.count() === 0) seedDemo(repos);
   ensureSuperAdmin(repos);
+  ensureSeedPasswords(repos);
   ensureSeedFileContents(repos);
+}
+
+// Тестові акаунти зі старим простим паролем отримують новий. Пароль, який змінив сам користувач, не чіпаємо.
+function ensureSeedPasswords({ userRepository }) {
+  for (const login of SEED_LOGINS) {
+    const user = userRepository.findByLogin(login);
+    if (!user || !bcrypt.compareSync(LEGACY_SEED_PASSWORD, user.passwordHash)) continue;
+    user.passwordHash = bcrypt.hashSync(SEED_PASSWORD, 10);
+    userRepository.update(user);
+  }
 }
 
 // Вміст тестових файлів у сховищі. Окремим кроком: з'являється і в уже створеній базі data.db,
